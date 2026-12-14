@@ -8,6 +8,7 @@ class Zombie : protected Entity {
         Zombie();
         void Update() override;
         void Draw() override;
+        bool InDetectionArea(DetectionArea area) override;
     private:
         float health;
         DetectionArea detectionArea;

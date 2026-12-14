@@ -1,5 +1,4 @@
 #include "player.h"
-#include <iostream>
 
 Player::Player() {
     health = 100.0f;
@@ -25,4 +24,8 @@ Vector2 Player::resolveVelocity() {
     dir.x = (IsKeyDown(KEY_D) ? 1.0f : 0.0f) - (IsKeyDown(KEY_A) ? 1.0f : 0.0f);
     dir.y = (IsKeyDown(KEY_W) ? 1.0f : 0.0f) - (IsKeyDown(KEY_S) ? 1.0f : 0.0f);
     return {dir.x * speed, dir.y * speed};
+}
+
+bool Player::InDetectionArea(DetectionArea area) {
+    return CheckCollisionCircles(pos, 5, area.GetPos(), area.GetRad());
 }

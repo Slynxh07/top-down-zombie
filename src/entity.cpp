@@ -1,5 +1,5 @@
 #include "entity.h"
 
-Tag Entity::GetTag() {
+EntityTag Entity::GetEntityTag() {
     return tag;
 }

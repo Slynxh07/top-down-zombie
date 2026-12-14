@@ -7,6 +7,7 @@ class Player : protected Entity {
         Player();
         void Update() override;
         void Draw() override;
+        bool InDetectionArea(DetectionArea area) override;
     private:
         float health;
         float speed;

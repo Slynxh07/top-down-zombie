@@ -1,16 +1,21 @@
 #pragma once
 
-#include "raylib.h"
-#include "tags.h"
+#include "object.h"
+#include "detectionArea.h"
 
-class Entity {
+enum EntityTag {
+    PLAYER = 1,
+    ZOMBIE,
+};
+
+class Entity : protected Object {
     public:
         virtual void Update() = 0;
         virtual void Draw() = 0;
-        Tag GetTag();
+        virtual bool InDetectionArea(DetectionArea area) = 0;
+        EntityTag GetEntityTag();
     
     protected:
-        Vector2 pos;
         Vector2 velocity;
-        Tag tag;
+        EntityTag tag;
 };
