@@ -1,6 +1,7 @@
 #pragma once
 
 #include "entity.h"
+#include "detectionArea.h"
 
 class Zombie : protected Entity {
     public:
@@ -9,4 +10,5 @@ class Zombie : protected Entity {
         void Draw() override;
     private:
         float health;
+        DetectionArea detectionArea;
 };

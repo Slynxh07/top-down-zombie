@@ -5,6 +5,7 @@ Player::Player() {
     health = 100.0f;
     pos = {0, 0};
     velocity = {0, 0};
+    tag = PLAYER;
     speed = 10.0f;
 }
 
