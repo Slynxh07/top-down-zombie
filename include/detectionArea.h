@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <memory>
 
 #include "raylib.h"
 #include "entity.h"
@@ -8,10 +9,10 @@
 class DetectionArea {
     public:
         DetectionArea();
-        DetectionArea(float rad, Vector2 pos, int targetTypeCount, EntityTag targetTypes...);
+        DetectionArea(float rad, Vector2 pos, std::initializer_list<EntityTag> targetTypes);
         void UpdatePos(Vector2 pos);
         void Draw();
-        Entity &Scan(std::vector<Entity> entities);
+        Entity *Scan(const std::vector<std::unique_ptr<Entity>> &entities);
         float GetRad();
         Vector2 GetPos();
     private:

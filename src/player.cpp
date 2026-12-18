@@ -26,6 +26,6 @@ Vector2 Player::resolveVelocity() {
     return {dir.x * speed, dir.y * speed};
 }
 
-bool Player::InDetectionArea(DetectionArea area) {
-    return CheckCollisionCircles(pos, 5, area.GetPos(), area.GetRad());
+bool Player::InDetectionArea(Vector2 pos, float rad) {
+    return CheckCollisionCircles(this->pos, 5, pos, rad);
 }

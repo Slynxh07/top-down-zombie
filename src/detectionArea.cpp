@@ -1,6 +1,7 @@
 #include "detectionArea.h"
 
 #include <cstdarg>
+
 #include "player.h"
 
 DetectionArea::DetectionArea() {
@@ -9,15 +10,10 @@ DetectionArea::DetectionArea() {
     this->targetTypes = {};
 }
 
-DetectionArea::DetectionArea(float rad, Vector2 pos, int targetTypeCount, EntityTag targetTypes...) {
+DetectionArea::DetectionArea(float rad, Vector2 pos, std::initializer_list<EntityTag> targetTypes) {
     this->rad = rad;
     this->UpdatePos(pos);
-    va_list list;
-    va_start(list, targetTypeCount);
-    for (int i = 0; i < targetTypeCount; i++) {
-        this->targetTypes.push_back(va_arg(list, EntityTag));
-    }
-    va_end(list);
+    this->targetTypes = targetTypes;
 }
 
 void DetectionArea::UpdatePos(Vector2 pos) {
@@ -28,16 +24,17 @@ void DetectionArea::Draw() {
     DrawCircle(pos.x, pos.y, rad, BLUE);
 }
 
-Entity &DetectionArea::Scan(std::vector<Entity> entities) {
-    for (auto entity : entities) {
-        if (isTarget(entity.GetEntityTag()) && inRange(entity)) {
-            return entity;
+Entity *DetectionArea::Scan(const std::vector<std::unique_ptr<Entity>>& entities) {
+    for (auto &entity : entities) {
+        if (isTarget(entity->GetEntityTag()) && inRange(*entity)) {
+            return entity.get();
         }
     }
+    return nullptr;
 }
 
 bool DetectionArea::inRange(Entity &entity) {
-    return entity.inDetectionArea(*this);
+    return entity.InDetectionArea(this->GetPos(), this->GetRad());
 }
 
 bool DetectionArea::isTarget(EntityTag t) {

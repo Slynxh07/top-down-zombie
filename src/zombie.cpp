@@ -5,7 +5,7 @@ Zombie::Zombie() {
     pos = { 200, 200 };
     velocity = { 0, 0 };
     tag = ZOMBIE;
-    detectionArea = DetectionArea(30, pos, 1, PLAYER);
+    detectionArea = DetectionArea(30, pos, {EntityTag::PLAYER});
 }
 
 void Zombie::Update() {
@@ -19,6 +19,6 @@ void Zombie::Draw() {
     DrawCircle(pos.x, pos.y, 5, GREEN);
 }
 
-bool Zombie::InDetectionArea(DetectionArea area) {
-    return CheckCollisionCircles(pos, 5, area.GetPos(), area.GetRad());
+bool Zombie::InDetectionArea(Vector2 pos, float rad) {
+    return CheckCollisionCircles(this->pos, 5, pos, rad);
 }
