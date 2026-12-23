@@ -10,6 +10,10 @@ class Zombie : protected Entity {
         void Draw() override;
         bool InDetectionArea(Vector2 pos, float rad) override;
     private:
+        bool follow();
+        Entity* findPlayer();
+        Vector2 idle(Vector2 target);
         float health;
-        DetectionArea detectionArea;
+        float rad;
+        DetectionArea playerDetection;
 };

@@ -6,6 +6,7 @@ Player::Player() {
     velocity = {0, 0};
     tag = PLAYER;
     speed = 10.0f;
+    rad = 5.0f;
 }
 
 void Player::Update() {
@@ -27,5 +28,5 @@ Vector2 Player::resolveVelocity() {
 }
 
 bool Player::InDetectionArea(Vector2 pos, float rad) {
-    return CheckCollisionCircles(this->pos, 5, pos, rad);
+    return CheckCollisionCircles(this->pos, this->rad, pos, rad);
 }

@@ -5,20 +5,42 @@ Zombie::Zombie() {
     pos = { 200, 200 };
     velocity = { 0, 0 };
     tag = ZOMBIE;
-    detectionArea = DetectionArea(30, pos, {EntityTag::PLAYER});
+    playerDetection = DetectionArea(30, pos, {EntityTag::PLAYER});
+    rad = 5.0f;
 }
 
 void Zombie::Update() {
-    pos.x += velocity.x;
-    pos.y -= velocity.y;
-    detectionArea.UpdatePos(pos);
+    if (!follow()) Vector2 target = idle(target); 
+
+    playerDetection.UpdatePos(pos);
 }
 
 void Zombie::Draw() {
-    detectionArea.Draw();
+    playerDetection.Draw();
     DrawCircle(pos.x, pos.y, 5, GREEN);
 }
 
 bool Zombie::InDetectionArea(Vector2 pos, float rad) {
-    return CheckCollisionCircles(this->pos, 5, pos, rad);
+    return CheckCollisionCircles(this->pos, this->rad, pos, rad);
+}
+
+bool Zombie::follow() {
+    Entity *e = findPlayer();
+    if (e == nullptr) return false;
+    Vector2 target = e->GetPos();
+    Vector2 diff = { target.x - pos.x, target.y - pos.y};
+    
+    return true;
+}
+
+Entity* Zombie::findPlayer() {
+    return nullptr;
+}
+
+Vector2 Zombie::idle(Vector2 target) {
+    Vector2 nextTarget = target;
+    if (pos.x == target.x && target.y == target.y) {
+        
+    }
+    return nextTarget;
 }

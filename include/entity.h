@@ -7,7 +7,7 @@ enum EntityTag {
     ZOMBIE,
 };
 
-class Entity : protected Object {
+class Entity : public Object {
     public:
         virtual void Update() = 0;
         virtual void Draw() = 0;

@@ -11,6 +11,7 @@ class Player : protected Entity {
     private:
         float health;
         float speed;
+        float rad;
 
         Vector2 resolveVelocity();
 };
